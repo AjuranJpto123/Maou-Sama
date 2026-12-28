@@ -1,0 +1,13 @@
+NE PAS MODIFIER LES FICHIERS .cs DE CE DOSSIER.
+
+Ce dossier est une COPIE du moteur de réseau de neurones écrit dans le projet DessinIA
+(Documents\GitHub\DessinIA\NeuralNet), où il est testé (13 tests).
+
+Pour modifier le moteur :
+  1. modifier les fichiers dans DessinIA\NeuralNet ;
+  2. lancer les tests de DessinIA (dotnet test) ;
+  3. recopier ici avec :  powershell -ExecutionPolicy Bypass -File Tools\sync-neuralnet.ps1
+
+NeuralNet.asmdef en fait un assemblage séparé, avec "noEngineReferences" : true.
+Unity refuse donc toute utilisation de UnityEngine dans le moteur, ce qui garantit
+qu'il reste du C# pur, identique à celui de DessinIA.

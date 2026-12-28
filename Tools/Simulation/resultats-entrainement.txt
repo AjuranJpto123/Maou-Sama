@@ -1,0 +1,60 @@
+﻿
+ÉQUILIBRAGE — 300 combats par style, contre le Roi Démon à règles fixes
+═══════════════════════════════════════════════════════════════════════
+  Style      │ Boss gagne │ Durée moy. │ PV boss restants │ PV héros restants │ Parades/combat
+─────────────┼────────────┼────────────┼──────────────────┼───────────────────┼───────────────
+  Bourrin    │      67 % │     17,4 s │               22 │                 7 │           2,3
+  Mage       │      56 % │     37,5 s │               28 │                10 │           1,4
+  Dasheur    │      21 % │     28,6 s │                9 │                30 │           1,5
+  Prudent    │      12 % │     33,3 s │                5 │                40 │           1,6
+  Équilibré  │      58 % │     23,1 s │               26 │                10 │           2,1
+
+  Moyenne : le Roi Démon à règles gagne 43 % des combats.
+
+(terminé en 0,6 s)
+
+ENTRAÎNEMENT DU CERVEAU DE BASE — 200 combats par style
+═══════════════════════════════════════════════════════
+  253 755 exemples : Idle 40%, MoveLeft 20%, MoveRight 27%, Strike 7%, Dash 4%, Spell 3%
+
+  Époque │ Perte
+       5 │ 0,4899
+      10 │ 0,4793
+      15 │ 0,4745
+      20 │ 0,4705
+      25 │ 0,4675
+      30 │ 0,4658
+
+  Précision sur des combats jamais vus (prédire la prochaine action du joueur) :
+  Style      │ Cerveau │ Toujours répondre l'action la plus fréquente
+  Bourrin    │   78 % │   49 %
+  Mage       │   89 % │   40 %
+  Dasheur    │   86 % │   46 %
+  Prudent    │   86 % │   38 %
+  Équilibré  │   81 % │   44 %
+  Étrange    │   81 % │   35 %
+
+  Cerveau de base exporté : Assets\StreamingAssets\MaouSama\player_model_base.nnb
+  Exemples de révision exportés : Assets\StreamingAssets\MaouSama\rehearsal.bin (10 000)
+
+(terminé en 35,6 s)
+
+ADAPTATION — 8 cycles par partie, 40 parties par style
+══════════════════════════════════════════════════════
+  Test honnête : pour chaque style, le cerveau de base est entraîné SANS ce style (joueur inconnu).
+  La clairvoyance du boss suit la courbe du jeu : 0,20 → 0,36 → 0,52 → 0,68 → 0,84 → 1,00 → 1,00 → 1,00
+
+  Style      │ Règles │ Adaptatif c1 │ c2-3 │ c4-5 │ c6-8 │ Sans apprendre c6-8 │ Prédiction c1 → c8 │ Flair attaques c1 → c8
+─────────────┼────────┼──────────────┼──────┼──────┼──────┼─────────────────────┼────────────────────┼───────────────────────
+  Bourrin    │  71 % │        60 % │ 88 % │ 93 % │ 97 % │                95 % │     67 % → 71 %   │ × 3,0 → ×2,4
+  Mage       │  64 % │        62 % │ 70 % │ 82 % │ 88 % │                86 % │     85 % → 89 %   │ ×11,2 → ×7,8
+  Dasheur    │  26 % │        38 % │ 50 % │ 69 % │ 81 % │                72 % │     84 % → 84 %   │ × 5,7 → ×5,7
+  Prudent    │  17 % │        35 % │ 40 % │ 41 % │ 54 % │                59 % │     86 % → 86 %   │ × 5,7 → ×6,8
+  Équilibré  │  60 % │        68 % │ 78 % │ 89 % │ 92 % │                98 % │     79 % → 79 %   │ × 4,2 → ×4,0
+  Étrange    │  25 % │        42 % │ 53 % │ 84 % │ 92 % │                87 % │     79 % → 80 %   │ × 3,5 → ×6,3
+
+  « Sans apprendre » : même boss, même clairvoyance, mais son cerveau ne s'entraîne pas entre les cycles.
+  « Flair attaques » : juste avant une attaque du joueur, la probabilité que le cerveau lui donnait,
+  divisée par sa fréquence habituelle (×1 = il ne la voyait pas venir, ×3 = trois fois plus probable que d'habitude).
+
+(terminé en 84,3 s)

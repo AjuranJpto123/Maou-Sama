@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Compile EXACTEMENT les mêmes fichiers que Unity (Assets/_Project/Core et Assets/NeuralNet),
+    avec les mêmes contraintes (.NET Standard 2.1, C# 9), pour tester et simuler hors de Unity.
+    Ne contient aucun fichier à lui : tout vient du dossier Assets.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>MaouSama.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\Assets\_Project\Core\**\*.cs" LinkBase="Core" />
+    <Compile Include="..\..\..\Assets\NeuralNet\*.cs" LinkBase="NeuralNet" />
+  </ItemGroup>
+
+</Project>

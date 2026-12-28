@@ -1,0 +1,16 @@
+{
+    "name": "MaouSama.Core",
+    "rootNamespace": "MaouSama.Core",
+    "references": [
+        "NeuralNet"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}
